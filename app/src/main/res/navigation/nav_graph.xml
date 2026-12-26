@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Layar 1: Daftar Kebiasaan Hari Ini (Home) -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.aplikasipengingatrutinitasharian.ui.home.HomeFragment"
+        android:label="Daftar Kebiasaan"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_addEditHabitFragment"
+            app:destination="@id/addEditHabitFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_detailHabitFragment"
+            app:destination="@id/detailHabitFragment" />
+    </fragment>
+
+    <!-- Layar 2: Tambah / Edit Kebiasaan -->
+    <fragment
+        android:id="@+id/addEditHabitFragment"
+        android:name="com.example.aplikasipengingatrutinitasharian.ui.addedit.AddEditHabitFragment"
+        android:label="Tambah atau Edit Kebiasaan"
+        tools:layout="@layout/fragment_add_edit_habit">
+
+        <argument
+            android:name="habitId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- Layar 3: Detail Kebiasaan & Riwayat Progres -->
+    <fragment
+        android:id="@+id/detailHabitFragment"
+        android:name="com.example.aplikasipengingatrutinitasharian.ui.detail.DetailHabitFragment"
+        android:label="Detail Kebiasaan"
+        tools:layout="@layout/fragment_detail_habit">
+
+        <argument
+            android:name="habitId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_detailHabitFragment_to_addEditHabitFragment"
+            app:destination="@id/addEditHabitFragment" />
+    </fragment>
+
+</navigation>
